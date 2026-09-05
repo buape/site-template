@@ -1,0 +1,52 @@
+{
+	"name": "@buape/site-template",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"preinstall": "npx only-allow bun",
+		"postinstall": "bun run postinstall:hooks && bun run postinstall:types",
+		"postinstall:hooks": "lefthook install",
+		"postinstall:types": "wrangler types",
+		"dev": "vite dev",
+		"build": "react-router build",
+		"start": "vite preview",
+		"lint": "oxlint --fix . && oxfmt --write .",
+		"lint:check": "oxlint .",
+		"format:check": "oxfmt --check .",
+		"typecheck": "tsc --noEmit",
+		"deploy": "bun run build && wrangler deploy",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate:local": "wrangler d1 migrations apply DATABASE_NAME --local",
+		"db:migrate:remote": "wrangler d1 migrations apply DATABASE_NAME --remote"
+	},
+	"dependencies": {
+		"@tanstack/react-query": "5.102.8",
+		"drizzle-orm": "0.45.2",
+		"hono": "4.13.0",
+		"isbot": "5.2.2",
+		"react": "19.1.0",
+		"react-dom": "19.1.0",
+		"react-router": "8.3.0"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "1.47.0",
+		"@react-router/dev": "8.3.0",
+		"@tailwindcss/postcss": "4",
+		"@types/node": "24",
+		"@types/react": "19",
+		"@types/react-dom": "19",
+		"drizzle-kit": "0.31.10",
+		"lefthook": "2.1.12",
+		"oxfmt": "0.66.0",
+		"oxlint": "1.81.0",
+		"tailwindcss": "4",
+		"typescript": "5",
+		"vite": "8.1.5",
+		"wrangler": "4.114.0"
+	},
+	"engines": {
+		"bun": ">=1.4.1"
+	},
+	"packageManager": "bun@1.4.1"
+}
