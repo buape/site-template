@@ -34,8 +34,8 @@ bun x wrangler d1 create <database-name>
 Git hooks and Worker types are installed/generated automatically during `bun install`. If needed, rerun them manually:
 
 ```bash
-bun run postinstall:hooks
-bun run postinstall:types
+bun run prepare
+bun run postinstall
 ```
 
 ## Development
@@ -69,8 +69,8 @@ bun run dev
 - `bun run lint` — fix lint and formatting issues with Oxlint/Oxfmt
 - `bun run lint:check` — check lint with Oxlint
 - `bun run format:check` — check formatting with Oxfmt
-- `bun run postinstall:hooks` — install Lefthook Git hooks
-- `bun run postinstall:types` — generate Worker types
+- `bun run prepare` — install Lefthook Git hooks
+- `bun run postinstall` — generate Worker types
 - `bun run typecheck` — run TypeScript
 - `bun run db:generate` — generate Drizzle migrations
 - `bun run deploy` — build and deploy with Wrangler

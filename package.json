@@ -5,9 +5,8 @@
 	"type": "module",
 	"scripts": {
 		"preinstall": "npx only-allow bun",
-		"postinstall": "bun run postinstall:hooks && bun run postinstall:types",
-		"postinstall:hooks": "lefthook install",
-		"postinstall:types": "wrangler types",
+		"postinstall": "wrangler types",
+		"prepare": "lefthook install",
 		"dev": "vite dev",
 		"build": "react-router build",
 		"start": "vite preview",
