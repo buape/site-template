@@ -41,7 +41,7 @@
 		"oxlint": "1.81.0",
 		"tailwindcss": "4",
 		"typescript": "5",
-		"vite": "8.1.5",
+		"vite": "8.1.7",
 		"wrangler": "4.114.0"
 	},
 	"engines": {
