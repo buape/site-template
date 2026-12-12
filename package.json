@@ -22,7 +22,7 @@
 	"dependencies": {
 		"@tanstack/react-query": "5.102.8",
 		"drizzle-orm": "0.45.2",
-		"hono": "4.13.0",
+		"hono": "5.0.0",
 		"isbot": "5.2.2",
 		"react": "19.1.0",
 		"react-dom": "19.1.0",
@@ -30,6 +30,7 @@
 	},
 	"devDependencies": {
 		"@cloudflare/vite-plugin": "1.47.0",
+		"@hono/cli": "1.0.0",
 		"@react-router/dev": "8.3.0",
 		"@tailwindcss/postcss": "4",
 		"@types/node": "24",
