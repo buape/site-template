@@ -22,7 +22,8 @@
 		"react-router.config.ts",
 		"vite.config.ts",
 		"drizzle.config.ts",
-		"worker-configuration.d.ts"
+		"cloudflare.config.ts",
+		".cloudflare/types"
 	],
 	"exclude": ["node_modules", "build", ".wrangler"]
 }

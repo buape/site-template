@@ -6,37 +6,22 @@ Minimal Bun + React Router + React Query + Hono + Drizzle template.
 
 ## Setup Instructions
 
-1. Install dependencies:
+1. Install Bun and Node.js 24, then run `bun install`.
+2. Set the package name in `package.json` and the Worker and D1 database names in `cloudflare.config.ts`.
+3. Leave the D1 ID unset to let Cloudflare provision a database on deploy. For an existing database, set `id` in `bindings.d1(...)` to its UUID.
+
+## Database migrations
+
+Set `id` on the `DB` binding in `cloudflare.config.ts` before running migrations. If Cloudflare provisioned the database on deploy, get its UUID with `bun x cf d1 list --name <database-name>`.
+
+After changing the Drizzle schema, generate SQL and apply it locally using that same UUID:
 
 ```bash
-bun install
+bun run db:generate
+bun run db:migrate:local <database-id>
 ```
 
-2. Choose an app name and D1 database name, using lowercase letters and dashes.
-
-3. Fill out `package.json`:
-
-- Set `name` to your package name.
-- Replace `DATABASE_NAME` in `db:migrate:local` and `db:migrate:remote` with your D1 database name.
-
-4. Fill out `wrangler.jsonc`:
-
-- Set `name` to your Worker name.
-- Set `database_name` in `wrangler.jsonc` under `d1_databases` to your D1 database name.
-- Create the database and copy the returned id into `database_id` under `d1_databases`:
-
-```bash
-bun x wrangler d1 create <database-name>
-```
-
-5. Regenerate Worker types after changing `wrangler.jsonc`:
-
-Git hooks and Worker types are installed/generated automatically during `bun install`. If needed, rerun them manually:
-
-```bash
-bun run prepare
-bun run postinstall
-```
+When ready to apply the same SQL to Cloudflare D1, run `bun run db:migrate:remote <database-id>`.
 
 ## Development
 
@@ -70,10 +55,10 @@ bun run dev
 - `bun run lint:check` — check lint with Oxlint
 - `bun run format:check` — check formatting with Oxfmt
 - `bun run prepare` — install Lefthook Git hooks
-- `bun run postinstall` — generate Worker types
+- `bun run postinstall` — regenerate Worker types
 - `bun run typecheck` — run TypeScript
 - `bun run db:generate` — generate Drizzle migrations
-- `bun run deploy` — build and deploy with Wrangler
+- `bun run deploy` — build and deploy with Cloudflare CLI
 
 ## Layout
 
