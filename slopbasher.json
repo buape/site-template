@@ -1,0 +1,19 @@
+{
+	"$schema": "./node_modules/slopbasher/schema.json",
+	"extends": ["buape"],
+	"format": {
+		"printWidth": 80,
+		"insertFinalNewline": true
+	},
+	"rules": {
+		"eslint/no-unused-vars": [
+			"error",
+			{
+				"argsIgnorePattern": "^_",
+				"caughtErrorsIgnorePattern": "^_",
+				"varsIgnorePattern": "^_",
+				"ignoreRestSiblings": true
+			}
+		]
+	}
+}

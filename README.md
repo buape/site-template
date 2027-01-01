@@ -49,21 +49,22 @@ bun run dev
 
 ## Scripts
 
-- `bun run dev` — start local dev server
-- `bun run build` — build the app
-- `bun run lint` — fix lint and formatting issues with Oxlint/Oxfmt
-- `bun run lint:check` — check lint with Oxlint
-- `bun run format:check` — check formatting with Oxfmt
-- `bun run prepare` — install Lefthook Git hooks
-- `bun run postinstall` — regenerate Worker types
-- `bun run typecheck` — run TypeScript
-- `bun run db:generate` — generate Drizzle migrations
-- `bun run deploy` — build and deploy with Cloudflare CLI
+- `bun run dev`: Start the local dev server.
+- `bun run build`: Build the app.
+- `bun run lint`: Apply available Slopbasher fixes and format files.
+- `bun run lint:check`: Check the project with Slopbasher.
+- `bun run format`: Format files with Slopbasher.
+- `bun run format:check`: Check formatting without writing files.
+- `bun run prepare`: Install Lefthook Git hooks.
+- `bun run postinstall`: Regenerate Worker types.
+- `bun run typecheck`: Run TypeScript.
+- `bun run db:generate`: Generate Drizzle migrations.
+- `bun run deploy`: Build and deploy with the Cloudflare CLI.
 
 ## Layout
 
-- `src/pages/home.tsx` — stub home page
-- `src/lib/api-client.ts` — React Query-friendly API client
-- `src/server/api.ts` — base API route
-- `src/server/db/schema.ts` — empty Drizzle schema
-- `src/worker.ts` — Cloudflare Worker entry
+- `src/pages/home.tsx`: Stub home page.
+- `src/lib/api-client.ts`: React Query API client.
+- `src/server/api.ts`: Base API route.
+- `src/server/db/schema.ts`: Empty Drizzle schema.
+- `src/worker.ts`: Cloudflare Worker entry.

@@ -1,5 +1,5 @@
 import { createRequestHandler } from "react-router"
-import { api } from "~/server/api"
+import api from "~/server/api"
 
 const requestHandler = createRequestHandler(
 	() => import("virtual:react-router/server-build"),

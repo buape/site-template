@@ -1,6 +1,6 @@
 import { Hono } from "hono"
 
-export const api = new Hono<{ Bindings: Cloudflare.Env }>()
+const api = new Hono<{ Bindings: Cloudflare.Env }>()
 
 api.get("/api", (c) => c.json({ data: { ok: true } }))
 

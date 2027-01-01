@@ -1,9 +1,9 @@
 import { queryOptions } from "@tanstack/react-query"
 
-export async function apiClient<TData = unknown>(
+export const apiClient = async <TData = unknown>(
 	path: string,
 	init?: RequestInit
-) {
+) => {
 	const headers = new Headers(init?.headers)
 	headers.set("accept", "application/json")
 
@@ -33,11 +33,11 @@ export async function apiClient<TData = unknown>(
 	return data as TData
 }
 
-export function apiJson<TData = unknown>(
+export const apiJson = <TData = unknown>(
 	path: string,
 	body?: unknown,
 	init?: RequestInit
-) {
+) => {
 	const headers = new Headers(init?.headers)
 	headers.set("content-type", "application/json")
 
